@@ -1,9 +1,9 @@
-import { defineConfig } from "windicss/helpers";
+import { defineConfig } from 'windicss/helpers';
 
 export default defineConfig({
-  darkMode: "class",
+  darkMode: 'class',
   extract: {
-    include: ["**/*.{vue,html,jsx,tsx}"],
-    exclude: ["node_modules", ".git"],
+    include: ['**/*.{vue,html,jsx,tsx}'],
+    exclude: ['node_modules', '.git'],
   },
 });

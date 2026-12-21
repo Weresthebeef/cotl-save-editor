@@ -6,23 +6,23 @@ export const useSaveState = () => {
     if (data[0] === 69) {
       try {
         const aesKey = await window.crypto.subtle.importKey(
-          "raw",
+          'raw',
           data.subarray(1, 17),
           {
-            name: "AES-CBC",
+            name: 'AES-CBC',
             length: 128,
           },
           false,
-          ["decrypt"]
+          ['decrypt'],
         );
 
         const decrpytedData = await window.crypto.subtle.decrypt(
           {
-            name: "AES-CBC",
+            name: 'AES-CBC',
             iv: data.subarray(17, 33),
           },
           aesKey,
-          data.subarray(33)
+          data.subarray(33),
         );
 
         try {
@@ -45,24 +45,18 @@ export const useSaveState = () => {
       try {
         const cryptoKey = await window.crypto.subtle.generateKey(
           {
-            name: "AES-CBC",
+            name: 'AES-CBC',
             length: 128,
           },
           true,
-          ["encrypt"]
+          ['encrypt'],
         );
 
-        const key = await window.crypto.subtle.exportKey("raw", cryptoKey);
+        const key = await window.crypto.subtle.exportKey('raw', cryptoKey);
         const iv = window.crypto.getRandomValues(new Uint8Array(16));
-        const encrypted = await window.crypto.subtle.encrypt(
-          { name: "AES-CBC", iv },
-          cryptoKey,
-          data
-        );
+        const encrypted = await window.crypto.subtle.encrypt({ name: 'AES-CBC', iv }, cryptoKey, data);
 
-        data = new Uint8Array(
-          1 + key.byteLength + iv.byteLength + encrypted.byteLength
-        );
+        data = new Uint8Array(1 + key.byteLength + iv.byteLength + encrypted.byteLength);
         data.set([69]); // E
         data.set(new Uint8Array(key), 1);
         data.set(iv, 1 + key.byteLength);

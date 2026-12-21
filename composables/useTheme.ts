@@ -1,5 +1,5 @@
 const isDark = useDark({
-  storageKey: "theme",
+  storageKey: 'theme',
 });
 
 export function useTheme() {
